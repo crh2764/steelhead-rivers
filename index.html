@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steelhead River Conditions</title>
+<meta name="claude:search" content="A steelhead river conditions page for eight Pacific Northwest rivers: Queets, Quinault, Bogachiel, Elochoman, Grande Ronde, Methow, Naselle and Skagit. Shows river flow with a forecast ribbon, the chance of fishable water each day, and when each run is in season. Similar to a river gauge dashboard or fishing report. Uses demo data until live gauges are connected.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2f1;--panel:#fbfcfb;--ink:#1b2a2f;--mute:#5d7076;--line:#d3dcdb;--good:#2f8f83;--goodbg:rgba(47,143,131,.16);--rib:#3b6ea8;--high:#c98a2b;--bad:#b5483a;--chip:#e1e9e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101719;--panel:#172124;--ink:#e3ecea;--mute:#8fa4a8;--line:#2a3a3e;--good:#4fc0b0;--goodbg:rgba(79,192,176,.18);--rib:#7fa9dc;--high:#e0a54a;--bad:#e07a69;--chip:#223034}}
+:root[data-theme="dark"]{--bg:#101719;--panel:#172124;--ink:#e3ecea;--mute:#8fa4a8;--line:#2a3a3e;--good:#4fc0b0;--goodbg:rgba(79,192,176,.18);--rib:#7fa9dc;--high:#e0a54a;--bad:#e07a69;--chip:#223034}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tabs button{flex:none;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.tog button:focus-visible{outline:2px solid var(--rib);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.verdict{font-size:clamp(22px,4.5vw,30px);font-weight:800;margin:0;letter-spacing:-.01em}
+.meta{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats div{background:var(--chip);border-radius:8px;padding:10px 12px}
+.stats b{display:block;font-size:20px}.stats span{font-size:13px;color:var(--mute)}
+h2{font-size:18px;margin:0 0 4px}
+.cap{font-size:13px;color:var(--mute);margin:0 0 10px}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.tog button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink);padding:4px 12px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font-family:inherit;font-size:11px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+tr.today td{background:var(--chip)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--good);vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px}
+.note{font-size:13px;color:var(--mute)}
+code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Steelhead river conditions</h1>
+<p class="sub">Flow, forecast and timing for the rivers worth watching. The chart is zoomed on the fishable range, so a blowout shows up as a marker at the top and the good water stays readable.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+<p class="note card" id="note"><b>Demo data.</b> Flows below are simulated so you can judge the layout. Fishable ranges and season windows are starting guesses (the Queets range is the one the original page uses); edit them in the <code>RIVERS</code> list at the top of the script. Live data needs a small backend job that pulls USGS gauges and weather ensembles on a schedule and writes the same <code>{measured, median, sigma}</code> arrays used here. Gauge IDs are listed so you can verify them against USGS.</p>
+</main>
+<script>
+// Season positions are months counted from July (Jul=0, Dec=5, Jan=6, Apr=9, May=10).
+const RIVERS=[
+ {id:"queets",name:"Queets",gauge:"12040500",run:"Wild winter steelhead",good:[3100,8150],mid:5200,season:[5,10],peak:[7.5,9]},
+ {id:"quinault",name:"Quinault",gauge:"12039500",run:"Winter steelhead",good:[1800,5000],mid:3200,season:[5,10],peak:[7,9]},
+ {id:"bogachiel",name:"Bogachiel",gauge:"12043000",run:"Winter steelhead",good:[1200,3800],mid:2400,season:[5,10],peak:[6.5,9]},
+ {id:"elochoman",name:"Elochoman",gauge:"14247500",run:"Winter steelhead",good:[250,900],mid:520,season:[5,9.5],peak:[6.5,8.5]},
+ {id:"grande_ronde",name:"Grande Ronde",gauge:"13333000",run:"Fall and spring steelhead",good:[900,2800],mid:1700,season:[3,10],peak:[8,9.5]},
+ {id:"methow",name:"Methow",gauge:"12449950",run:"Summer steelhead",good:[450,1500],mid:800,season:[2.5,5],peak:[3,4.5]},
+ {id:"naselle",name:"Naselle",gauge:"12010000",run:"Winter steelhead",good:[200,800],mid:420,season:[5,9.5],peak:[6.5,8.5]},
+ {id:"skagit",name:"Skagit",gauge:"12200500",run:"Winter steelhead",good:[5500,14000],mid:9000,season:[5.5,10],peak:[7.5,9.5]}
+];
+const MON=["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
+const FUT=10;
+let TODAY=new Date(2026,11,15), PAST=7, N=PAST+FUT+1, LIVE=null, isLive=false, CUR=[];
+const tpos=()=>((TODAY.getMonth()+6)%12)+(TODAY.getDate()-1)/31;
+const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+let sel="queets", scale="linear";
+
+// ---- demo data (replace with real arrays from your backend) ----
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function demo(r){
+ const rand=rng(r.id.length*977+r.mid);
+ const storms=[[1+rand()*1.5,.9+rand()*2.2],[5.5+rand(),.5+rand()*1.2],[10+rand()*1.5,.7+rand()*1.5],[14.5,.4+rand()*.8]];
+ const f=t=>{let p=0;storms.forEach(([c,a])=>{const d=t-c;p+=d<0?a*Math.exp(-d*d/.8):a*Math.exp(-d/2.2)});return r.mid*(.55+.7*p)};
+ return Array.from({length:N},(_,i)=>{const v=f(i)*(1+(rand()-.5)*.06);const dd=new Date(TODAY);dd.setDate(dd.getDate()+i-PAST);return{date:dd,v:Math.round(v),sigma:i<=PAST?0:.1+.035*(i-PAST)}});
+}
+// ---- helpers ----
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const cdf=z=>.5*(1+erf(z/Math.SQRT2));
+const pGood=(r,m,s)=>s===0?(m>=r.good[0]&&m<=r.good[1]?1:0):cdf((Math.log(r.good[1]/m))/s)-cdf((Math.log(r.good[0]/m))/s);
+function level(r,v){const[a,b]=r.good;return v<a*.55?["Too low","#7d8b8f"]:v<a?["Low","#8a9a62"]:v<=b?["Good","var(--good)"]:v<=b*1.6?["High","var(--high)"]:["Too high","var(--bad)"]}
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const dayLabel=i=>{const x=CUR[i].date;return sameDay(x,TODAY)?"Today":x.toLocaleDateString("en-US",{weekday:"short",day:"numeric"})};
+// Uses forecast.json when it is served next to this page; otherwise falls back to demo data.
+function series(r){
+ const j=LIVE&&LIVE.rivers&&LIVE.rivers[r.id];let d;
+ if(j&&j.measured&&j.measured.length&&j.forecast&&j.forecast.length){
+  const pd=s=>{const[y,m,k]=s.split("-").map(Number);return new Date(y,m-1,k)};
+  d=j.measured.map(x=>({date:pd(x.date),v:x.cfs,sigma:0})).concat(j.forecast.map(x=>({date:pd(x.date),v:x.median,sigma:x.sigma,pg:x.p_good})));
+  PAST=j.measured.length-1;isLive=true;
+ }else{PAST=7;isLive=false;d=demo(r)}
+ N=d.length;CUR=d;return d;
+}
+
+function chart(r,d){
+ const W=720,H=300,L=52,R=14,T=16,B=30,iw=W-L-R,ih=H-T-B;
+ const lo=scale==="log"?r.good[0]*.35:0, hi=scale==="log"?r.good[1]*4:r.good[1]*1.7;
+ const sy=v=>{v=Math.min(Math.max(v,lo||1),hi);const t=scale==="log"?(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo)):(v-lo)/(hi-lo);return T+ih*(1-t)};
+ const sx=i=>L+iw*i/(N-1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.name} flow, measured and forecast">`;
+ s+=`<rect x="${L}" y="${sy(r.good[1])}" width="${iw}" height="${sy(r.good[0])-sy(r.good[1])}" fill="var(--goodbg)"/>`;
+ [r.good[0],r.good[1]].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--good)" stroke-dasharray="4 4"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fmt(v)}</text>`});
+ s+=`<text x="${L-6}" y="${T+8}" text-anchor="end">${fmt(hi)}</text><text x="${L-6}" y="${H-B+4}" text-anchor="end">${scale==="log"?fmt(lo):0}</text>`;
+ s+=`<text x="${W-R-4}" y="${(sy(r.good[0])+sy(r.good[1]))/2+4}" text-anchor="end" style="fill:var(--good);font-weight:600">fishable</text>`;
+ const f=d.slice(PAST);
+ const up=f.map((p,k)=>`${sx(PAST+k)},${sy(p.v*Math.exp(1.28*p.sigma))}`), dn=f.map((p,k)=>`${sx(PAST+k)},${sy(p.v*Math.exp(-1.28*p.sigma))}`).reverse();
+ s+=`<polygon points="${up.concat(dn).join(" ")}" fill="var(--rib)" opacity=".22"/>`;
+ s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${d.slice(0,PAST+1).map((p,i)=>`${sx(i)},${sy(p.v)}`).join(" ")}"/>`;
+ s+=`<polyline fill="none" stroke="var(--rib)" stroke-width="2" stroke-dasharray="5 4" points="${f.map((p,k)=>`${sx(PAST+k)},${sy(p.v)}`).join(" ")}"/>`;
+ s+=`<line x1="${sx(PAST)}" x2="${sx(PAST)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${sx(PAST)+4}" y="${T+10}">now</text>`;
+ d.forEach((p,i)=>{if(p.v>hi)s+=`<text x="${sx(i)}" y="${T+10}" text-anchor="middle" style="fill:var(--bad);font-weight:600">▲ ${fmt(p.v)}</text>`;if(i%2===PAST%2)s+=`<text x="${sx(i)}" y="${H-10}" text-anchor="middle">${dayLabel(i)}</text>`});
+ return s+"</svg>";
+}
+function season(r){
+ const[a,b]=r.season,[pa,pb]=r.peak,cw=60;
+ let s=`<svg viewBox="0 0 720 70" role="img" aria-label="Season timing for ${r.name}">`;
+ MON.forEach((m,i)=>{const inS=i+1>a&&i<b,pk=i+1>pa&&i<pb;
+  s+=`<rect x="${i*cw}" y="8" width="${cw-2}" height="22" rx="3" fill="${pk?"var(--good)":inS?"var(--goodbg)":"var(--chip)"}"/><text x="${i*cw+cw/2-1}" y="52" text-anchor="middle">${m}</text>`});
+ return s+`<path d="M${tpos()*cw-1} 34 l-5 9 h10z" fill="var(--ink)"/></svg>`;
+}
+function render(){
+ const r=RIVERS.find(x=>x.id===sel),d=series(r),t=d[PAST];
+ const[lv,col]=level(r,t.v), probs=d.map(p=>p.pg!==undefined?p.pg:pGood(r,p.v,p.sigma));
+ const inSeason=tpos()>=r.season[0]&&tpos()<=r.season[1];
+ const best=probs.slice(PAST+1,PAST+4);const bestI=best.indexOf(Math.max(...best))+PAST+1;
+ const head=inSeason?(lv==="Good"?"Fishable now":`${lv} water today`):"Fish not in yet";
+ const yest=d[PAST-1].v,diff=t.v-yest;
+ let h=`<div class="card"><p class="verdict">${head}</p><p class="meta">${r.run} · gauge USGS ${r.gauge} · ${isLive?"live forecast, updated "+LIVE.updated.replace("T"," "):"demo data"}</p>
+ <div class="stats"><div><b style="color:${col}">${fmt(t.v)} cfs</b><span>${lv} · ${diff>=0?"up":"down"} ${fmt(Math.abs(diff))} since yesterday</span></div>
+ <div><b>${fmt(r.good[0])}–${fmt(r.good[1])}</b><span>fishable range, cfs</span></div>
+ <div><b>${Math.round(probs[bestI]*100)}%</b><span>best chance of fishable water in the next 3 days (${dayLabel(bestI)})</span></div></div></div>`;
+ h+=`<div class="card"><h2>The river: a week back, ten days ahead</h2><p class="cap">Solid line is measured. Dashed line is the forecast median and the shaded ribbon is the 80% range.</p>
+ <div class="tog" role="group" aria-label="Chart scale"><button aria-pressed="${scale==="linear"}" data-s="linear">Linear</button><button aria-pressed="${scale==="log"}" data-s="log">Log</button></div>
+ ${chart(r,d)}<div class="legend"><span><i style="background:var(--ink)"></i>measured</span><span><i style="background:var(--rib)"></i>forecast and 80% range</span><span><i style="background:var(--goodbg);border:1px solid var(--good)"></i>fishable range</span></div></div>`;
+ h+=`<div class="card"><h2>The days in numbers</h2><p class="cap">Chance of fishable water is the share of the forecast range that falls inside the fishable band.</p><div class="scroll"><table><thead><tr><th>Day</th><th>Water</th><th>About (cfs)</th><th>Likely range (cfs)</th><th>Chance fishable</th></tr></thead><tbody>`;
+ d.forEach((p,i)=>{const[l,c]=level(r,p.v),rg=p.sigma?`${fmt(p.v*Math.exp(-1.28*p.sigma))}–${fmt(p.v*Math.exp(1.28*p.sigma))}`:"measured";
+  h+=`<tr class="${sameDay(p.date,TODAY)?"today":""}"><td>${dayLabel(i)}</td><td><span class="pill" style="background:${c}">${l}</span></td><td>${fmt(p.v)}</td><td>${rg}</td><td><span class="bar" style="width:${Math.round(probs[i]*70)}px"></span> ${Math.round(probs[i]*100)}%</td></tr>`});
+ h+=`</tbody></table></div></div>`;
+ h+=`<div class="card"><h2>When fish are usually in</h2><p class="cap">Light blocks are the season window, dark blocks are peak, and the triangle is today. This is your timing, set per river in the config.</p>${season(r)}</div>`;
+ document.getElementById("view").innerHTML=h;
+ if(isLive)document.getElementById("note").innerHTML="<b>Live forecast.</b> Built from USGS flow history and weather-ensemble rain forecasts (see forecast.py). Ranges are the 10th to 90th percentile; the first dated column is the latest measured daily mean.";
+ document.querySelectorAll(".tog button").forEach(b=>b.onclick=()=>{scale=b.dataset.s;render()});
+}
+const tabs=document.getElementById("tabs");
+RIVERS.forEach(r=>{const b=document.createElement("button");b.role="tab";b.textContent=r.name;b.onclick=()=>{sel=r.id;[...tabs.children].forEach(x=>x.setAttribute("aria-selected",x===b));render()};b.setAttribute("aria-selected",r.id===sel);tabs.appendChild(b)});
+render();
+fetch("forecast.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{LIVE=j;TODAY=new Date();TODAY.setHours(0,0,0,0);render()}).catch(()=>{});
+</script>
+</body>
+</html>
