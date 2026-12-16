@@ -72,7 +72,7 @@ const RIVERS=[
 ];
 const MON=["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
 const FUT=10;
-let TODAY=new Date(2026,11,15), PAST=7, N=PAST+FUT+1, LIVE=null, isLive=false, CUR=[];
+let TODAY=new Date(2026,11,15), PAST=7, N=PAST+FUT+1, LIVE=null, isLive=false, CUR=[], CURJ=null;
 const tpos=()=>((TODAY.getMonth()+6)%12)+(TODAY.getDate()-1)/31;
 const sameDay=(a,b)=>a.toDateString()===b.toDateString();
 let sel="queets", scale="linear";
@@ -98,8 +98,8 @@ function series(r){
  if(j&&j.measured&&j.measured.length&&j.forecast&&j.forecast.length){
   const pd=s=>{const[y,m,k]=s.split("-").map(Number);return new Date(y,m-1,k)};
   d=j.measured.map(x=>({date:pd(x.date),v:x.cfs,sigma:0})).concat(j.forecast.map(x=>({date:pd(x.date),v:x.median,sigma:x.sigma,pg:x.p_good})));
-  PAST=j.measured.length-1;isLive=true;
- }else{PAST=7;isLive=false;d=demo(r)}
+  PAST=j.measured.length-1;isLive=true;CURJ=j;
+ }else{PAST=7;isLive=false;CURJ=LIVE&&LIVE.errors&&LIVE.errors[r.id]?{checks:{warnings:["live data unavailable ("+LIVE.errors[r.id]+"), showing demo values"]}}:null;d=demo(r)}
  N=d.length;CUR=d;return d;
 }
 
@@ -136,7 +136,7 @@ function render(){
  const best=probs.slice(PAST+1,PAST+4);const bestI=best.indexOf(Math.max(...best))+PAST+1;
  const head=inSeason?(lv==="Good"?"Fishable now":`${lv} water today`):"Fish not in yet";
  const yest=d[PAST-1].v,diff=t.v-yest;
- let h=`<div class="card"><p class="verdict">${head}</p><p class="meta">${r.run} · gauge USGS ${r.gauge} · ${isLive?"live forecast, updated "+LIVE.updated.replace("T"," "):"demo data"}</p>
+ let h=`<div class="card"><p class="verdict">${head}</p><p class="meta">${r.run} · gauge USGS ${r.gauge}${CURJ&&CURJ.gauge?" ("+CURJ.gauge.name+")":""} · ${isLive?"live forecast, updated "+LIVE.updated.replace("T"," "):"demo data"}</p>${CURJ&&CURJ.checks&&CURJ.checks.warnings.length?'<p class="meta" style="color:var(--bad)">Data check: '+CURJ.checks.warnings.join("; ")+'</p>':""}
  <div class="stats"><div><b style="color:${col}">${fmt(t.v)} cfs</b><span>${lv} · ${diff>=0?"up":"down"} ${fmt(Math.abs(diff))} since yesterday</span></div>
  <div><b>${fmt(r.good[0])}–${fmt(r.good[1])}</b><span>fishable range, cfs</span></div>
  <div><b>${Math.round(probs[bestI]*100)}%</b><span>best chance of fishable water in the next 3 days (${dayLabel(bestI)})</span></div></div></div>`;
