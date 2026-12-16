@@ -37,6 +37,33 @@ def usgs_daily(gauge, start, end):
     s = pd.Series({pd.Timestamp(x["dateTime"][:10]): float(x["value"]) for x in v})
     return s[s > 0].asfreq("D").interpolate(limit=3)
 
+def check_gauge(name, gauge, q, today):
+    """Cross-check the daily record against USGS's own instantaneous feed.
+    Raises if the data can't be trusted; returns (gauge info, latest reading, warnings)."""
+    warn, good = [], q.dropna()
+    if good.empty: raise RuntimeError("USGS returned no flow data")
+    age = (today - good.index[-1].date()).days
+    if age > 7: raise RuntimeError(f"USGS daily data is {age} days old")
+    if age > 3: warn.append(f"daily data is {age} days old")
+    if len(good) < 5 * 365: warn.append("less than 5 years of history")
+    if q.iloc[-365:].isna().mean() > .1: warn.append("more than 10% of the last year is missing")
+    j = get("https://waterservices.usgs.gov/nwis/iv/", format="json", sites=gauge, parameterCd="00060", period="P3D")
+    ts = j["value"]["timeSeries"]
+    if not ts: return dict(id=gauge, name="unknown"), None, warn + ["no live readings from USGS"]
+    site = ts[0]["sourceInfo"]["siteName"]
+    rows = [(v["dateTime"], float(v["value"])) for v in ts[0]["values"][0]["value"]
+            if v["value"] not in ("", None) and float(v["value"]) > 0]
+    if not rows: return dict(id=gauge, name=site.title()), None, warn + ["no live readings from USGS"]
+    latest = dict(time=rows[-1][0], cfs=round(rows[-1][1]))
+    hours = (pd.Timestamp.now(tz="UTC") - pd.Timestamp(rows[-1][0])).total_seconds() / 3600
+    if hours > 6: warn.append(f"latest reading is {hours:.0f} hours old")
+    if rows[-1][1] > 1.5 * good.max(): warn.append("latest reading is above anything in the history")
+    day = [v for t, v in rows if t[:10] == good.index[-1].strftime("%Y-%m-%d")]
+    if len(day) >= 80 and abs(np.mean(day) / good.iloc[-1] - 1) > .15:
+        warn.append("daily value and live readings disagree by more than 15%")
+    print(f"{name}: USGS site '{site}', latest {latest['cfs']} cfs at {latest['time'][:16]}" + (f"  WARN: {warn}" if warn else ""))
+    return dict(id=gauge, name=site.title()), latest, warn
+
 def weather_history(lat, lon, start, end):
     d = "precipitation_sum,temperature_2m_mean"
     a = get("https://archive-api.open-meteo.com/v1/archive", latitude=lat, longitude=lon,
@@ -79,7 +106,9 @@ def fit_horizon(df, h):
 
 def run(name, cfg, today):
     start = (today - dt.timedelta(days=365*YEARS)).isoformat(); end = (today - dt.timedelta(days=1)).isoformat()
-    q = usgs_daily(cfg["gauge"], start, end); w = weather_history(cfg["lat"], cfg["lon"], start, end)
+    q = usgs_daily(cfg["gauge"], start, end)
+    gauge, latest, warn = check_gauge(name, cfg["gauge"], q, today)
+    w = weather_history(cfg["lat"], cfg["lon"], start, end)
     df = pd.concat([q.rename("q"), w], axis=1).dropna(subset=["q"]).ffill(limit=3).dropna()
     last = df.index[-1]
     P, T = weather_ensemble(cfg["lat"], cfg["lon"])
@@ -100,12 +129,15 @@ def run(name, cfg, today):
         out.append((h, mae, mae0))
     print(f"{name}: backtest error in log-flow, model vs 'no change': " +
           ", ".join(f"day{h} {m:.2f} vs {m0:.2f}" for h, m, m0 in out if h in (1, 3, 5, 7)))
-    return dict(measured=[dict(date=str(d.date()), cfs=round(v)) for d, v in df.q.iloc[-7:].items()], forecast=rows)
+    return dict(gauge=gauge, latest=latest, checks=dict(ok=not warn, warnings=warn),
+                measured=[dict(date=str(d.date()), cfs=round(v)) for d, v in df.q.iloc[-7:].items()], forecast=rows)
 
 if __name__ == "__main__":
-    pick = sys.argv[1:] or list(RIVERS); today = dt.date.today(); res = {}
+    pick = sys.argv[1:] or list(RIVERS); today = dt.date.today(); res, errs = {}, {}
     for n in pick:
         try: res[n] = run(n, RIVERS[n], today)
-        except Exception as e: print(f"{n}: failed ({e})")
-    json.dump(dict(updated=dt.datetime.now().isoformat(timespec="minutes"), rivers=res), open("forecast.json", "w"), indent=1)
+        except Exception as e: errs[n] = str(e); print(f"{n}: FAILED ({e})")
+    json.dump(dict(updated=dt.datetime.now().isoformat(timespec="minutes"), rivers=res, errors=errs),
+              open("forecast.json", "w"), indent=1)
     print("wrote forecast.json")
+    sys.exit(1 if errs else 0)   # a red run makes GitHub email you
