@@ -1,140 +1,14 @@
 {
- "updated": "2026-12-19T17:09",
- "rivers": {
-  "quinault": {
-   "gauge": {
-    "id": "12039500",
-    "name": "Quinault River At Quinault Lake, Wa"
-   },
-   "latest": {
-    "time": "2026-12-19T08:30:00.000-08:00",
-    "cfs": 7820
-   },
-   "checks": {
-    "ok": true,
-    "warnings": []
-   },
-   "measured": [
-    {
-     "date": "2026-12-12",
-     "cfs": 7700
-    },
-    {
-     "date": "2026-12-13",
-     "cfs": 6190
-    },
-    {
-     "date": "2026-12-14",
-     "cfs": 5950
-    },
-    {
-     "date": "2026-12-15",
-     "cfs": 7100
-    },
-    {
-     "date": "2026-12-16",
-     "cfs": 6480
-    },
-    {
-     "date": "2026-12-17",
-     "cfs": 6020
-    },
-    {
-     "date": "2026-12-18",
-     "cfs": 8290
-    }
-   ],
-   "forecast": [
-    {
-     "date": "2026-12-19",
-     "median": 7274,
-     "p10": 6461,
-     "p90": 7748,
-     "sigma": 0.071,
-     "p_good": 0.02
-    },
-    {
-     "date": "2026-12-20",
-     "median": 5187,
-     "p10": 4229,
-     "p90": 6056,
-     "sigma": 0.14,
-     "p_good": 0.33
-    },
-    {
-     "date": "2026-12-21",
-     "median": 4097,
-     "p10": 3276,
-     "p90": 4893,
-     "sigma": 0.157,
-     "p_good": 0.91
-    },
-    {
-     "date": "2026-12-22",
-     "median": 3359,
-     "p10": 2634,
-     "p90": 4176,
-     "sigma": 0.18,
-     "p_good": 0.95
-    },
-    {
-     "date": "2026-12-23",
-     "median": 3070,
-     "p10": 2342,
-     "p90": 4217,
-     "sigma": 0.23,
-     "p_good": 0.93
-    },
-    {
-     "date": "2026-12-24",
-     "median": 3306,
-     "p10": 2279,
-     "p90": 4878,
-     "sigma": 0.297,
-     "p_good": 0.89
-    },
-    {
-     "date": "2026-12-25",
-     "median": 3512,
-     "p10": 2395,
-     "p90": 5466,
-     "sigma": 0.322,
-     "p_good": 0.83
-    },
-    {
-     "date": "2026-12-26",
-     "median": 3333,
-     "p10": 2146,
-     "p90": 5582,
-     "sigma": 0.373,
-     "p_good": 0.81
-    },
-    {
-     "date": "2026-12-27",
-     "median": 3697,
-     "p10": 2326,
-     "p90": 6421,
-     "sigma": 0.396,
-     "p_good": 0.77
-    },
-    {
-     "date": "2026-12-28",
-     "median": 3413,
-     "p10": 2069,
-     "p90": 6484,
-     "sigma": 0.446,
-     "p_good": 0.73
-    }
-   ]
-  }
- },
+ "updated": "2026-12-19T21:25",
+ "rivers": {},
  "errors": {
-  "queets": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-  "bogachiel": "HTTPSConnectionPool(host='waterservices.usgs.gov', port=443): Read timed out. (read timeout=60)",
-  "elochoman": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-  "grande_ronde": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-  "methow": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+  "queets": "429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=47.65&longitude=-123.75&past_days=10&forecast_days=1&daily=precipitation_sum%2Ctemperature_2m_mean&timezone=America%2FLos_Angeles",
+  "quinault": "429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=47.55&longitude=-123.65&past_days=10&forecast_days=1&daily=precipitation_sum%2Ctemperature_2m_mean&timezone=America%2FLos_Angeles",
+  "bogachiel": "Response ended prematurely",
+  "elochoman": "list index out of range",
+  "grande_ronde": "429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=45.35&longitude=-118.0&past_days=10&forecast_days=1&daily=precipitation_sum%2Ctemperature_2m_mean&timezone=America%2FLos_Angeles",
+  "methow": "429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=48.55&longitude=-120.4&past_days=10&forecast_days=1&daily=precipitation_sum%2Ctemperature_2m_mean&timezone=America%2FLos_Angeles",
   "naselle": "<class 'pandas.RangeIndex'>",
-  "skagit": "HTTPSConnectionPool(host='waterservices.usgs.gov', port=443): Read timed out. (read timeout=60)"
+  "skagit": "Response ended prematurely"
  }
 }
