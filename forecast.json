@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:22",
+ "updated": "2026-12-20T19:27",
  "rivers": {
   "queets": {
    "gauge": {
@@ -7,8 +7,8 @@
     "name": "Queets River Near Clearwater, Wa"
    },
    "latest": {
-    "time": "2026-12-20T02:30:00.000-08:00",
-    "cfs": 8770
+    "time": "2026-12-20T10:30:00.000-08:00",
+    "cfs": 8010
    },
    "checks": {
     "ok": true,
@@ -47,209 +47,83 @@
    "forecast": [
     {
      "date": "2026-12-20",
-     "median": 7416,
-     "p10": 5928,
-     "p90": 8745,
+     "median": 7373,
+     "p10": 5930,
+     "p90": 8747,
      "sigma": 0.152,
-     "p_good": 0.8
+     "p_good": 0.81
     },
     {
      "date": "2026-12-21",
-     "median": 5862,
-     "p10": 4550,
-     "p90": 7488,
-     "sigma": 0.194,
-     "p_good": 0.93
+     "median": 5861,
+     "p10": 4572,
+     "p90": 7409,
+     "sigma": 0.188,
+     "p_good": 0.92
     },
     {
      "date": "2026-12-22",
-     "median": 4795,
-     "p10": 3591,
-     "p90": 6100,
-     "sigma": 0.207,
+     "median": 4729,
+     "p10": 3579,
+     "p90": 6051,
+     "sigma": 0.205,
      "p_good": 0.93
     },
     {
      "date": "2026-12-23",
-     "median": 5243,
-     "p10": 3569,
-     "p90": 7664,
-     "sigma": 0.298,
-     "p_good": 0.87
+     "median": 5188,
+     "p10": 3612,
+     "p90": 7432,
+     "sigma": 0.282,
+     "p_good": 0.89
     },
     {
      "date": "2026-12-24",
-     "median": 7512,
-     "p10": 4852,
-     "p90": 13679,
+     "median": 8068,
+     "p10": 5075,
+     "p90": 14305,
      "sigma": 0.404,
-     "p_good": 0.57
+     "p_good": 0.5
     },
     {
      "date": "2026-12-25",
-     "median": 7171,
-     "p10": 4704,
-     "p90": 12440,
-     "sigma": 0.379,
-     "p_good": 0.62
+     "median": 7883,
+     "p10": 4860,
+     "p90": 14521,
+     "sigma": 0.427,
+     "p_good": 0.52
     },
     {
      "date": "2026-12-26",
-     "median": 6536,
-     "p10": 4064,
-     "p90": 11236,
-     "sigma": 0.397,
-     "p_good": 0.69
-    },
-    {
-     "date": "2026-12-27",
-     "median": 6979,
-     "p10": 4189,
-     "p90": 13661,
-     "sigma": 0.461,
+     "median": 6790,
+     "p10": 3937,
+     "p90": 12392,
+     "sigma": 0.447,
      "p_good": 0.63
     },
     {
-     "date": "2026-12-28",
-     "median": 5950,
-     "p10": 3663,
-     "p90": 11887,
-     "sigma": 0.459,
-     "p_good": 0.7
-    },
-    {
-     "date": "2026-12-29",
-     "median": 5345,
-     "p10": 3134,
-     "p90": 10552,
-     "sigma": 0.474,
-     "p_good": 0.71
-    }
-   ]
-  },
-  "bogachiel": {
-   "gauge": {
-    "id": "12043000",
-    "name": "Calawah River Near Forks, Wa"
-   },
-   "latest": {
-    "time": "2026-12-20T02:30:00.000-08:00",
-    "cfs": 2540
-   },
-   "checks": {
-    "ok": true,
-    "warnings": []
-   },
-   "measured": [
-    {
-     "date": "2026-12-13",
-     "cfs": 2320
-    },
-    {
-     "date": "2026-12-14",
-     "cfs": 2560
-    },
-    {
-     "date": "2026-12-15",
-     "cfs": 4060
-    },
-    {
-     "date": "2026-12-16",
-     "cfs": 2640
-    },
-    {
-     "date": "2026-12-17",
-     "cfs": 2900
-    },
-    {
-     "date": "2026-12-18",
-     "cfs": 4430
-    },
-    {
-     "date": "2026-12-19",
-     "cfs": 3100
-    }
-   ],
-   "forecast": [
-    {
-     "date": "2026-12-20",
-     "median": 1957,
-     "p10": 1528,
-     "p90": 2250,
-     "sigma": 0.151,
-     "p_good": 0.96
-    },
-    {
-     "date": "2026-12-21",
-     "median": 1410,
-     "p10": 1018,
-     "p90": 1735,
-     "sigma": 0.208,
-     "p_good": 0.78
-    },
-    {
-     "date": "2026-12-22",
-     "median": 1141,
-     "p10": 828,
-     "p90": 1415,
-     "sigma": 0.209,
-     "p_good": 0.35
-    },
-    {
-     "date": "2026-12-23",
-     "median": 1248,
-     "p10": 845,
-     "p90": 1913,
-     "sigma": 0.319,
-     "p_good": 0.53
-    },
-    {
-     "date": "2026-12-24",
-     "median": 1695,
-     "p10": 994,
-     "p90": 3527,
-     "sigma": 0.494,
-     "p_good": 0.72
-    },
-    {
-     "date": "2026-12-25",
-     "median": 1745,
-     "p10": 986,
-     "p90": 3106,
-     "sigma": 0.448,
-     "p_good": 0.76
-    },
-    {
-     "date": "2026-12-26",
-     "median": 1556,
-     "p10": 870,
-     "p90": 2764,
-     "sigma": 0.451,
-     "p_good": 0.7
-    },
-    {
      "date": "2026-12-27",
-     "median": 1515,
-     "p10": 866,
-     "p90": 2954,
-     "sigma": 0.479,
-     "p_good": 0.67
+     "median": 6723,
+     "p10": 4029,
+     "p90": 13490,
+     "sigma": 0.472,
+     "p_good": 0.65
     },
     {
      "date": "2026-12-28",
-     "median": 1277,
-     "p10": 725,
-     "p90": 2625,
-     "sigma": 0.502,
-     "p_good": 0.53
+     "median": 5864,
+     "p10": 3572,
+     "p90": 11543,
+     "sigma": 0.458,
+     "p_good": 0.71
     },
     {
      "date": "2026-12-29",
-     "median": 1191,
-     "p10": 665,
-     "p90": 2417,
-     "sigma": 0.503,
-     "p_good": 0.47
+     "median": 5325,
+     "p10": 3161,
+     "p90": 10345,
+     "sigma": 0.463,
+     "p_good": 0.72
     }
    ]
   },
@@ -259,7 +133,7 @@
     "name": "Methow River Near Pateros, Wa"
    },
    "latest": {
-    "time": "2026-12-20T03:15:00.000-08:00",
+    "time": "2026-12-20T10:15:00.000-08:00",
     "cfs": 317
    },
    "checks": {
@@ -301,21 +175,21 @@
      "date": "2026-12-20",
      "median": 317,
      "p10": 301,
-     "p90": 333,
+     "p90": 334,
      "sigma": 0.04,
      "p_good": 0.0
     },
     {
      "date": "2026-12-21",
-     "median": 315,
+     "median": 316,
      "p10": 284,
-     "p90": 347,
+     "p90": 348,
      "sigma": 0.079,
      "p_good": 0.01
     },
     {
      "date": "2026-12-22",
-     "median": 309,
+     "median": 310,
      "p10": 267,
      "p90": 352,
      "sigma": 0.108,
@@ -323,68 +197,69 @@
     },
     {
      "date": "2026-12-23",
-     "median": 303,
-     "p10": 257,
-     "p90": 355,
+     "median": 304,
+     "p10": 258,
+     "p90": 356,
      "sigma": 0.125,
      "p_good": 0.03
     },
     {
      "date": "2026-12-24",
-     "median": 308,
+     "median": 310,
      "p10": 254,
-     "p90": 371,
-     "sigma": 0.148,
+     "p90": 377,
+     "sigma": 0.154,
      "p_good": 0.04
     },
     {
      "date": "2026-12-25",
-     "median": 308,
-     "p10": 252,
-     "p90": 382,
-     "sigma": 0.163,
-     "p_good": 0.04
+     "median": 311,
+     "p10": 253,
+     "p90": 389,
+     "sigma": 0.168,
+     "p_good": 0.05
     },
     {
      "date": "2026-12-26",
-     "median": 308,
-     "p10": 246,
-     "p90": 393,
-     "sigma": 0.183,
-     "p_good": 0.05
+     "median": 311,
+     "p10": 249,
+     "p90": 395,
+     "sigma": 0.181,
+     "p_good": 0.06
     },
     {
      "date": "2026-12-27",
      "median": 315,
-     "p10": 249,
-     "p90": 409,
-     "sigma": 0.194,
+     "p10": 248,
+     "p90": 415,
+     "sigma": 0.2,
      "p_good": 0.07
     },
     {
      "date": "2026-12-28",
      "median": 316,
-     "p10": 246,
-     "p90": 421,
+     "p10": 249,
+     "p90": 425,
      "sigma": 0.209,
-     "p_good": 0.07
+     "p_good": 0.08
     },
     {
      "date": "2026-12-29",
-     "median": 315,
+     "median": 316,
      "p10": 248,
-     "p90": 442,
-     "sigma": 0.226,
+     "p90": 443,
+     "sigma": 0.227,
      "p_good": 0.09
     }
    ]
   }
  },
  "errors": {
-  "quinault": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "quinault": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
+  "bogachiel": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
   "elochoman": "list index out of range",
-  "grande_ronde": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-  "naselle": "Response ended prematurely",
-  "skagit": "HTTPSConnectionPool(host='waterservices.usgs.gov', port=443): Read timed out. (read timeout=60)"
+  "grande_ronde": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
+  "naselle": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+  "skagit": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)"
  }
 }
