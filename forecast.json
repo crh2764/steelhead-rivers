@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:31",
+ "updated": "2026-12-23T01:31",
  "rivers": {
   "queets": {
    "gauge": {
@@ -7,8 +7,8 @@
     "name": "Queets River Near Clearwater, Wa"
    },
    "latest": {
-    "time": "2026-12-22T09:30:00.000-08:00",
-    "cfs": 5220
+    "time": "2026-12-22T15:30:00.000-08:00",
+    "cfs": 4970
    },
    "checks": {
     "ok": true,
@@ -47,94 +47,94 @@
    "forecast": [
     {
      "date": "2026-12-22",
-     "median": 5010,
-     "p10": 4097,
-     "p90": 5739,
-     "sigma": 0.131,
+     "median": 5031,
+     "p10": 4092,
+     "p90": 5769,
+     "sigma": 0.134,
      "p_good": 0.96
     },
     {
      "date": "2026-12-23",
-     "median": 5957,
-     "p10": 4574,
-     "p90": 7707,
-     "sigma": 0.204,
-     "p_good": 0.91
+     "median": 5811,
+     "p10": 4476,
+     "p90": 7348,
+     "sigma": 0.193,
+     "p_good": 0.94
     },
     {
      "date": "2026-12-24",
-     "median": 9270,
-     "p10": 6361,
-     "p90": 13332,
-     "sigma": 0.289,
-     "p_good": 0.29
+     "median": 9232,
+     "p10": 6563,
+     "p90": 12311,
+     "sigma": 0.245,
+     "p_good": 0.28
     },
     {
      "date": "2026-12-25",
-     "median": 9069,
-     "p10": 6349,
-     "p90": 12677,
-     "sigma": 0.27,
-     "p_good": 0.33
+     "median": 8963,
+     "p10": 6351,
+     "p90": 12395,
+     "sigma": 0.261,
+     "p_good": 0.34
     },
     {
      "date": "2026-12-26",
-     "median": 7885,
-     "p10": 5254,
-     "p90": 11517,
-     "sigma": 0.306,
-     "p_good": 0.53
+     "median": 8356,
+     "p10": 5645,
+     "p90": 12008,
+     "sigma": 0.295,
+     "p_good": 0.46
     },
     {
      "date": "2026-12-27",
-     "median": 7241,
-     "p10": 4719,
-     "p90": 11414,
-     "sigma": 0.345,
-     "p_good": 0.63
+     "median": 7698,
+     "p10": 5137,
+     "p90": 13134,
+     "sigma": 0.366,
+     "p_good": 0.55
     },
     {
      "date": "2026-12-28",
-     "median": 6157,
-     "p10": 4200,
-     "p90": 9442,
-     "sigma": 0.316,
-     "p_good": 0.79
+     "median": 6454,
+     "p10": 4328,
+     "p90": 11066,
+     "sigma": 0.366,
+     "p_good": 0.72
     },
     {
      "date": "2026-12-29",
-     "median": 6096,
-     "p10": 3995,
-     "p90": 10101,
-     "sigma": 0.362,
-     "p_good": 0.75
+     "median": 6323,
+     "p10": 4090,
+     "p90": 10790,
+     "sigma": 0.378,
+     "p_good": 0.7
     },
     {
      "date": "2026-12-30",
-     "median": 6759,
-     "p10": 4234,
-     "p90": 12930,
-     "sigma": 0.436,
+     "median": 7055,
+     "p10": 4475,
+     "p90": 12066,
+     "sigma": 0.387,
      "p_good": 0.64
     },
     {
      "date": "2026-12-31",
-     "median": 7965,
-     "p10": 4560,
-     "p90": 14219,
-     "sigma": 0.444,
-     "p_good": 0.51
+     "median": 7291,
+     "p10": 4289,
+     "p90": 12951,
+     "sigma": 0.431,
+     "p_good": 0.58
     }
    ]
   },
-  "bogachiel": {
+  "methow": {
    "gauge": {
-    "id": "12043000",
-    "name": "Calawah River Near Forks, Wa"
+    "id": "12449950",
+    "name": "Methow River Near Pateros, Wa"
    },
    "latest": {
-    "time": "2026-12-22T09:30:00.000-08:00",
-    "cfs": 1450
+    "time": "2026-12-22T15:15:00.000-08:00",
+    "cfs": 313
    },
    "checks": {
     "ok": true,
@@ -143,373 +143,123 @@
    "measured": [
     {
      "date": "2026-12-15",
-     "cfs": 4060
+     "cfs": 320
     },
     {
      "date": "2026-12-16",
-     "cfs": 2640
+     "cfs": 315
     },
     {
      "date": "2026-12-17",
-     "cfs": 2900
+     "cfs": 307
     },
     {
      "date": "2026-12-18",
-     "cfs": 4430
+     "cfs": 307
     },
     {
      "date": "2026-12-19",
-     "cfs": 3100
+     "cfs": 315
     },
     {
      "date": "2026-12-20",
-     "cfs": 2290
+     "cfs": 322
     },
     {
      "date": "2026-12-21",
-     "cfs": 1770
+     "cfs": 322
     }
    ],
    "forecast": [
     {
      "date": "2026-12-22",
-     "median": 1373,
-     "p10": 1089,
-     "p90": 1565,
-     "sigma": 0.141,
-     "p_good": 0.81
+     "median": 312,
+     "p10": 296,
+     "p90": 327,
+     "sigma": 0.039,
+     "p_good": 0.0
     },
     {
      "date": "2026-12-23",
-     "median": 1522,
-     "p10": 1081,
-     "p90": 2081,
-     "sigma": 0.256,
-     "p_good": 0.83
+     "median": 310,
+     "p10": 280,
+     "p90": 345,
+     "sigma": 0.082,
+     "p_good": 0.02
     },
     {
      "date": "2026-12-24",
-     "median": 2579,
-     "p10": 1662,
-     "p90": 4163,
-     "sigma": 0.358,
-     "p_good": 0.84
+     "median": 322,
+     "p10": 276,
+     "p90": 372,
+     "sigma": 0.116,
+     "p_good": 0.03
     },
     {
      "date": "2026-12-25",
-     "median": 2386,
-     "p10": 1556,
-     "p90": 3558,
-     "sigma": 0.323,
-     "p_good": 0.89
+     "median": 318,
+     "p10": 270,
+     "p90": 375,
+     "sigma": 0.128,
+     "p_good": 0.02
     },
     {
      "date": "2026-12-26",
-     "median": 2140,
-     "p10": 1349,
-     "p90": 3332,
-     "sigma": 0.353,
-     "p_good": 0.89
+     "median": 326,
+     "p10": 268,
+     "p90": 389,
+     "sigma": 0.145,
+     "p_good": 0.04
     },
     {
      "date": "2026-12-27",
-     "median": 1875,
-     "p10": 1163,
-     "p90": 3078,
-     "sigma": 0.38,
-     "p_good": 0.85
+     "median": 323,
+     "p10": 262,
+     "p90": 397,
+     "sigma": 0.163,
+     "p_good": 0.05
     },
     {
      "date": "2026-12-28",
-     "median": 1619,
-     "p10": 1011,
-     "p90": 2527,
-     "sigma": 0.358,
-     "p_good": 0.79
+     "median": 320,
+     "p10": 257,
+     "p90": 406,
+     "sigma": 0.178,
+     "p_good": 0.06
     },
     {
      "date": "2026-12-29",
-     "median": 1508,
-     "p10": 950,
-     "p90": 2390,
-     "sigma": 0.36,
-     "p_good": 0.75
+     "median": 318,
+     "p10": 253,
+     "p90": 419,
+     "sigma": 0.196,
+     "p_good": 0.07
     },
     {
      "date": "2026-12-30",
-     "median": 1633,
-     "p10": 981,
-     "p90": 2921,
-     "sigma": 0.426,
-     "p_good": 0.75
+     "median": 322,
+     "p10": 250,
+     "p90": 428,
+     "sigma": 0.21,
+     "p_good": 0.08
     },
     {
      "date": "2026-12-31",
-     "median": 1554,
-     "p10": 875,
-     "p90": 2707,
-     "sigma": 0.44,
-     "p_good": 0.71
-    }
-   ]
-  },
-  "grande_ronde": {
-   "gauge": {
-    "id": "13333000",
-    "name": "Grande Ronde River At Troy, Or"
-   },
-   "latest": {
-    "time": "2026-12-22T10:00:00.000-08:00",
-    "cfs": 2460
-   },
-   "checks": {
-    "ok": true,
-    "warnings": []
-   },
-   "measured": [
-    {
-     "date": "2026-12-15",
-     "cfs": 1130
-    },
-    {
-     "date": "2026-12-16",
-     "cfs": 1210
-    },
-    {
-     "date": "2026-12-17",
-     "cfs": 1170
-    },
-    {
-     "date": "2026-12-18",
-     "cfs": 1170
-    },
-    {
-     "date": "2026-12-19",
-     "cfs": 1600
-    },
-    {
-     "date": "2026-12-20",
-     "cfs": 2920
-    },
-    {
-     "date": "2026-12-21",
-     "cfs": 2730
-    }
-   ],
-   "forecast": [
-    {
-     "date": "2026-12-22",
-     "median": 2117,
-     "p10": 1929,
-     "p90": 2285,
-     "sigma": 0.066,
-     "p_good": 0.98
-    },
-    {
-     "date": "2026-12-23",
-     "median": 1803,
-     "p10": 1549,
-     "p90": 2070,
-     "sigma": 0.113,
-     "p_good": 0.99
-    },
-    {
-     "date": "2026-12-24",
-     "median": 1684,
-     "p10": 1357,
-     "p90": 2108,
-     "sigma": 0.172,
-     "p_good": 0.97
-    },
-    {
-     "date": "2026-12-25",
-     "median": 1630,
-     "p10": 1297,
-     "p90": 2069,
-     "sigma": 0.182,
-     "p_good": 0.97
-    },
-    {
-     "date": "2026-12-26",
-     "median": 1631,
-     "p10": 1218,
-     "p90": 2257,
-     "sigma": 0.241,
-     "p_good": 0.96
-    },
-    {
-     "date": "2026-12-27",
-     "median": 1407,
-     "p10": 1032,
-     "p90": 1984,
-     "sigma": 0.255,
-     "p_good": 0.95
-    },
-    {
-     "date": "2026-12-28",
-     "median": 1385,
-     "p10": 972,
-     "p90": 2015,
-     "sigma": 0.284,
-     "p_good": 0.9
-    },
-    {
-     "date": "2026-12-29",
-     "median": 1384,
-     "p10": 948,
-     "p90": 2074,
-     "sigma": 0.306,
-     "p_good": 0.89
-    },
-    {
-     "date": "2026-12-30",
-     "median": 1427,
-     "p10": 949,
-     "p90": 2094,
-     "sigma": 0.309,
-     "p_good": 0.88
-    },
-    {
-     "date": "2026-12-31",
-     "median": 1527,
-     "p10": 1012,
-     "p90": 2377,
-     "sigma": 0.333,
-     "p_good": 0.89
-    }
-   ]
-  },
-  "skagit": {
-   "gauge": {
-    "id": "12200500",
-    "name": "Skagit River Near Mount Vernon, Wa"
-   },
-   "latest": {
-    "time": "2026-12-22T09:15:00.000-08:00",
-    "cfs": 14200
-   },
-   "checks": {
-    "ok": true,
-    "warnings": []
-   },
-   "measured": [
-    {
-     "date": "2026-12-15",
-     "cfs": 17800
-    },
-    {
-     "date": "2026-12-16",
-     "cfs": 18400
-    },
-    {
-     "date": "2026-12-17",
-     "cfs": 16500
-    },
-    {
-     "date": "2026-12-18",
-     "cfs": 19100
-    },
-    {
-     "date": "2026-12-19",
-     "cfs": 20200
-    },
-    {
-     "date": "2026-12-20",
-     "cfs": 17000
-    },
-    {
-     "date": "2026-12-21",
-     "cfs": 15500
-    }
-   ],
-   "forecast": [
-    {
-     "date": "2026-12-22",
-     "median": 14816,
-     "p10": 13444,
-     "p90": 16373,
-     "sigma": 0.077,
-     "p_good": 0.19
-    },
-    {
-     "date": "2026-12-23",
-     "median": 14268,
-     "p10": 12198,
-     "p90": 17001,
-     "sigma": 0.13,
-     "p_good": 0.42
-    },
-    {
-     "date": "2026-12-24",
-     "median": 14535,
-     "p10": 11991,
-     "p90": 18183,
-     "sigma": 0.162,
-     "p_good": 0.39
-    },
-    {
-     "date": "2026-12-25",
-     "median": 15225,
-     "p10": 12155,
-     "p90": 19614,
-     "sigma": 0.187,
-     "p_good": 0.31
-    },
-    {
-     "date": "2026-12-26",
-     "median": 15053,
-     "p10": 12026,
-     "p90": 19766,
-     "sigma": 0.194,
-     "p_good": 0.33
-    },
-    {
-     "date": "2026-12-27",
-     "median": 15505,
-     "p10": 12130,
-     "p90": 20547,
-     "sigma": 0.206,
-     "p_good": 0.29
-    },
-    {
-     "date": "2026-12-28",
-     "median": 14906,
-     "p10": 11552,
-     "p90": 20289,
-     "sigma": 0.22,
-     "p_good": 0.36
-    },
-    {
-     "date": "2026-12-29",
-     "median": 14244,
-     "p10": 10894,
-     "p90": 19261,
-     "sigma": 0.222,
-     "p_good": 0.46
-    },
-    {
-     "date": "2026-12-30",
-     "median": 13978,
-     "p10": 10516,
-     "p90": 19368,
-     "sigma": 0.238,
-     "p_good": 0.5
-    },
-    {
-     "date": "2026-12-31",
-     "median": 13499,
-     "p10": 10159,
-     "p90": 19240,
-     "sigma": 0.249,
-     "p_good": 0.57
+     "median": 319,
+     "p10": 251,
+     "p90": 446,
+     "sigma": 0.224,
+     "p_good": 0.1
     }
    ]
   }
  },
  "errors": {
   "quinault": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
+  "bogachiel": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
   "elochoman": "list index out of range",
-  "methow": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
-  "naselle": "<class 'pandas.RangeIndex'>"
+  "grande_ronde": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)",
+  "naselle": "<class 'pandas.RangeIndex'>",
+  "skagit": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60)"
  }
 }
